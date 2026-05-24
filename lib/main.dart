@@ -98,26 +98,26 @@ void main() async {
         debugPrint('Jailbreak detection failed: $e');
       }
 
-      // if (isDeviceJailBroken && !isDebugged) {
-      //   runApp(
-      //    const MaterialApp(
-      //       debugShowCheckedModeBanner: false,
-      //       home: Scaffold(
-      //         body: Center(
-      //           child: Padding(
-      //             padding:  EdgeInsets.all(20.0),
-      //             child: Text(
-      //               "Device not supported / الجهاز غير مدعوم",
-      //               style:  TextStyle(fontSize: 18, color: Colors.red),
-      //               textAlign: TextAlign.center,
-      //             ),
-      //           ),
-      //         ),
-      //       ),
-      //     ),
-      //   );
-      //   return;
-      // }
+      if (isDeviceJailBroken && !isDebugged) {
+        runApp(
+         const MaterialApp(
+            debugShowCheckedModeBanner: false,
+            home: Scaffold(
+              body: Center(
+                child: Padding(
+                  padding:  EdgeInsets.all(20.0),
+                  child: Text(
+                    "Device not supported / الجهاز غير مدعوم",
+                    style:  TextStyle(fontSize: 18, color: Colors.red),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+        return;
+      }
 
       runApp(
         EasyLocalization(
