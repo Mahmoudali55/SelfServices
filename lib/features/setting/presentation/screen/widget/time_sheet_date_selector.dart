@@ -65,30 +65,27 @@ class TimeSheetDateSelector extends StatelessWidget {
 
   Widget _buildDateList(BuildContext context) {
     return SizedBox(
-      height: 60.h,
-      child: ListView.builder(
-        scrollDirection: Axis.horizontal,
-        padding: EdgeInsets.symmetric(horizontal: 10.w),
-        itemCount: visibleDays.length,
-        itemBuilder: (context, index) {
-          final day = visibleDays[index];
-          final isSelected = day == currentDate;
+      height: 68,
+      child: Row(
+        children: visibleDays.map((day) {
+          final isSelected = day.year == currentDate.year &&
+              day.month == currentDate.month &&
+              day.day == currentDate.day;
           final dayNumber = DateFormat('dd', context.locale.languageCode).format(day);
           final dayText = DateFormat('EEE', context.locale.languageCode).format(day);
 
-          return GestureDetector(
-            onTap: () => onDaySelected(day),
-            child: Container(
-              width: 50.w,
-              margin: EdgeInsets.symmetric(horizontal: 4.w),
-              decoration: BoxDecoration(
-                color: isSelected
-                    ? AppColor.primaryColor(context).withOpacity(0.2)
-                    : Colors.grey[200],
-                borderRadius: BorderRadius.circular(8.r),
-              ),
-              alignment: Alignment.center,
-              child: SingleChildScrollView(
+          return Expanded(
+            child: GestureDetector(
+              onTap: () => onDaySelected(day),
+              child: Container(
+                margin: const EdgeInsets.symmetric(horizontal: 4),
+                decoration: BoxDecoration(
+                  color: isSelected
+                      ? AppColor.primaryColor(context).withOpacity(0.2)
+                      : Colors.grey[200],
+                  borderRadius: BorderRadius.circular(8.r),
+                ),
+                alignment: Alignment.center,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -102,7 +99,7 @@ class TimeSheetDateSelector extends StatelessWidget {
                             : AppColor.blackColor(context),
                       ),
                     ),
-                    SizedBox(height: 4.h),
+                    const SizedBox(height: 4),
                     Text(
                       dayText,
                       style: TextStyle(
@@ -117,7 +114,7 @@ class TimeSheetDateSelector extends StatelessWidget {
               ),
             ),
           );
-        },
+        }).toList(),
       ),
     );
   }

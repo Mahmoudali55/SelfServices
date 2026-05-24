@@ -14,30 +14,32 @@ class EmptySalaryWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 90.h),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            SvgPicture.asset(
-              AppImages.assetsGlobalIconEmptyFolderIcon,
-              height: 120.h,
-              width: 120.w,
-              color: AppColor.primaryColor(context),
-            ),
-            Gap(16.h),
-            Text(
-              AppLocalKay.noResults.tr(),
-              textAlign: TextAlign.center,
-              style: AppTextStyle.text16MSecond(context, color: AppColor.blackColor(context)),
-            ),
-            Gap(8.h),
-            Text(
-              AppLocalKay.checkBackLater.tr(),
-              textAlign: TextAlign.center,
-              style: AppTextStyle.text14RGrey(context, color: AppColor.blackColor(context)),
-            ),
-          ],
+      child: SingleChildScrollView(
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.h),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              SvgPicture.asset(
+                AppImages.assetsGlobalIconEmptyFolderIcon,
+                height: 120.h,
+                width: 120.w,
+                color: AppColor.primaryColor(context),
+              ),
+              Gap(16.h),
+              Text(
+                AppLocalKay.noResults.tr(),
+                textAlign: TextAlign.center,
+                style: AppTextStyle.text16MSecond(context, color: AppColor.blackColor(context)),
+              ),
+              Gap(8.h),
+              Text(
+                AppLocalKay.checkBackLater.tr(),
+                textAlign: TextAlign.center,
+                style: AppTextStyle.text14RGrey(context, color: AppColor.blackColor(context)),
+              ),
+            ],
+          ),
         ),
       ),
     );

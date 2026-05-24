@@ -156,7 +156,7 @@ class _HomeScreenState extends State<HomeScreen> with AutomaticKeepAliveClientMi
                               : const SizedBox();
                         },
                       ),
-                      hintText: AppLocalKay.search.tr(),
+                      hintText: AppLocalKay.searchForService.tr(),
                       hintStyle: AppTextStyle.text16MSecond(
                         context,
                         color: AppColor.blackColor(context),
