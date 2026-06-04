@@ -84,7 +84,6 @@ void main() async {
 
       bool isDeviceJailBroken = false;
       bool isDebugged = false;
-
       try {
         isDeviceJailBroken = await JailbreakRootDetection.instance.isJailBroken.timeout(
           const Duration(seconds: 2),

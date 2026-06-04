@@ -4,9 +4,9 @@ import 'package:google_generative_ai/google_generative_ai.dart';
 class AiService {
   final String apiKey;
   final List<String> _models = [
+    'gemini-3.5-flash',
+    'gemini-3.1-flash-lite',
     'gemini-3-flash-preview',
-    'gemini-3.1-pro-preview',
-    'gemini-3.1-flash-lite-preview',
   ];
 
   AiService({required this.apiKey});
