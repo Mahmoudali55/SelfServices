@@ -30,7 +30,7 @@ class _ChatBotScreenState extends State<ChatBotScreen> with SingleTickerProvider
   @override
   void initState() {
     super.initState();
-    aiService = AiService(apiKey: const String.fromEnvironment('AI_API_KEY'));
+    aiService = AiService(apiKey: const String.fromEnvironment('GEMINI_API_KEY', defaultValue: ''));
 
     _dotsController = AnimationController(vsync: this, duration: const Duration(seconds: 1))
       ..repeat();
