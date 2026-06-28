@@ -25,15 +25,9 @@ class DefaultFirebaseOptions {
       case TargetPlatform.iOS:
         return ios;
       case TargetPlatform.macOS:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for macos - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        return macos;
       case TargetPlatform.windows:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for windows - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        return windows;
       case TargetPlatform.linux:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for linux - '
@@ -57,18 +51,36 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyAmXTOFQl3Zx7Y64O_xl4aA7vSkjMz652s',
-    appId: '1:607440639793:android:ffd5abbf18a09d33884210',
+    appId: '1:607440639793:android:806f562f2069f116884210',
     messagingSenderId: '607440639793',
     projectId: 'chatappproject-f51f9',
     storageBucket: 'chatappproject-f51f9.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyBdR9QdXM5pK-o25eBSzGoON0KY3SyECgw',
-    appId: '1:607440639793:ios:6d551907a6648b93884210',
+    appId: '1:607440639793:ios:afe951999ea1e608884210',
     messagingSenderId: '607440639793',
     projectId: 'chatappproject-f51f9',
     storageBucket: 'chatappproject-f51f9.firebasestorage.app',
-    iosBundleId: 'com.example.myTemplate',
+    androidClientId: '607440639793-afgfm476384uhdapn5grboltso97gkah.apps.googleusercontent.com',
+    iosBundleId: 'com.asg.selfservices',
+  );
+  static const FirebaseOptions macos = FirebaseOptions(
+    apiKey: 'AIzaSyBdR9QdXM5pK-o25eBSzGoON0KY3SyECgw',
+    appId: '1:607440639793:ios:afe951999ea1e608884210',
+    messagingSenderId: '607440639793',
+    projectId: 'chatappproject-f51f9',
+    storageBucket: 'chatappproject-f51f9.firebasestorage.app',
+    androidClientId: '607440639793-afgfm476384uhdapn5grboltso97gkah.apps.googleusercontent.com',
+    iosBundleId: 'com.asg.selfservices',
+  );
+
+  static const FirebaseOptions windows = FirebaseOptions(
+    apiKey: 'AIzaSyBs8Lhljb_LwmfwY5Xy6hOl-SpcLSSKd8o',
+    appId: '1:607440639793:web:2034e89500c5b616884210',
+    messagingSenderId: '607440639793',
+    projectId: 'chatappproject-f51f9',
+    authDomain: 'chatappproject-f51f9.firebaseapp.com',
+    storageBucket: 'chatappproject-f51f9.firebasestorage.app',
   );
 }

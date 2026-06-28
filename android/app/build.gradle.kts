@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.my_template"
+    namespace = "com.asg.selfservices"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -21,7 +21,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.my_template"
+        applicationId = "com.asg.selfservices"
         minSdk = 24
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

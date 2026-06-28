@@ -4,14 +4,18 @@ import 'package:google_generative_ai/google_generative_ai.dart';
 class AiService {
   final String apiKey;
   final List<String> _models = [
-    'gemini-3.5-flash',
-    'gemini-3.1-flash-lite',
-    'gemini-3-flash-preview',
+    'gemini-2.0-flash',
+    'gemini-1.5-flash',
+    'gemini-1.5-flash-8b',
   ];
 
   AiService({required this.apiKey});
 
   Future<String> sendMessage(String message) async {
+    if (apiKey.isEmpty) {
+      return 'خطأ: لم يتم تعيين مفتاح API. يرجى إضافته في ملف app_secrets.dart';
+    }
+
     for (var modelName in _models) {
       try {
         final model = GenerativeModel(model: modelName, apiKey: apiKey);

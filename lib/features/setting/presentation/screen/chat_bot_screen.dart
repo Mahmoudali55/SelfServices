@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:my_template/core/cache/hive/hive_methods.dart';
 import 'package:my_template/core/custom_widgets/custom_app_bar/custom_app_bar.dart';
+import 'package:my_template/core/config/app_secrets.dart';
 import 'package:my_template/core/services/ai_service.dart';
 import 'package:my_template/core/theme/app_colors.dart';
 import 'package:my_template/core/theme/app_text_style.dart';
@@ -30,7 +31,7 @@ class _ChatBotScreenState extends State<ChatBotScreen> with SingleTickerProvider
   @override
   void initState() {
     super.initState();
-    aiService = AiService(apiKey: const String.fromEnvironment('GEMINI_API_KEY', defaultValue: ''));
+    aiService = AiService(apiKey: AppSecrets.geminiApiKey);
 
     _dotsController = AnimationController(vsync: this, duration: const Duration(seconds: 1))
       ..repeat();

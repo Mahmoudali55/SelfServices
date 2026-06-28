@@ -15,7 +15,7 @@
 -dontwarn com.google.android.gms.**
 
 # Prevent shrinking of data models (important for JSON parsing)
--keep class com.example.my_template.**.data.model.** { *; }
+-keep class com.asg.selfservices.**.data.model.** { *; }
 -keepattributes Signature
 -keepattributes *Annotation*
 -keepattributes EnclosingMethod

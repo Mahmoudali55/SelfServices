@@ -1,4 +1,4 @@
-package com.example.my_template
+package com.asg.selfservices
 
 import io.flutter.embedding.android.FlutterFragmentActivity
 

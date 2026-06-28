@@ -21,11 +21,9 @@ class EndPoints {
     }
     return '/DeltagroupService/Vacation/GetAllVacation?RequestId=&empcode=$empcode';
   }
-
   static String getAllVacationes({int? empId}) {
     return '/DeltagroupService//DeltagroupService/Follow/GetAllVacation?EmpId=$empId';
   }
-
   static String vacationservice({int? requestId}) {
     if (requestId != null) {
       return '/DeltagroupService/Vacation/GetVacationservice?RequestId=$requestId';
