@@ -12,11 +12,28 @@ import 'package:my_template/core/utils/app_local_kay.dart';
 import 'package:my_template/core/utils/common_methods.dart';
 import 'package:my_template/core/utils/navigator_methods.dart';
 
-class BaseUrlPage extends StatelessWidget {
-  BaseUrlPage({super.key});
+class BaseUrlPage extends StatefulWidget {
+  const BaseUrlPage({super.key});
 
+  @override
+  State<BaseUrlPage> createState() => _BaseUrlPageState();
+}
+
+class _BaseUrlPageState extends State<BaseUrlPage> {
   final TextEditingController urlController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
+
+  @override
+  void initState() {
+    super.initState();
+    urlController.text = Constants.baseUrl;
+  }
+
+  @override
+  void dispose() {
+    urlController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {

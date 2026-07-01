@@ -85,7 +85,19 @@ class AuthCubit extends Cubit<AuthState> {
 
     result.fold(
       (error) {
-        CommonMethods.showToast(message: error.errMessage, type: ToastType.error);
+        final errStr = error.errMessage.toLowerCase();
+        if (errStr.contains('socketexception') ||
+            errStr.contains('failed host lookup') ||
+            errStr.contains('connectionerror') ||
+            errStr.contains('connecttimeout') ||
+            errStr.contains('404') ||
+            errStr.contains('httpstatuserror') ||
+            errStr.contains('handshake') ||
+            errStr.contains('unreachable')) {
+          CommonMethods.showToast(message: AppLocalKay.url_invalid.tr(), type: ToastType.error);
+        } else {
+          CommonMethods.showToast(message: error.errMessage, type: ToastType.error);
+        }
       },
       (success) {
         if (success.success) {
@@ -140,7 +152,19 @@ class AuthCubit extends Cubit<AuthState> {
     if (state.loginStatus.isFailure) {
       final error =
           state.loginStatus.error ?? AppLocalKay.login_failed.tr();
-      CommonMethods.showToast(message: error, type: ToastType.error);
+      final errStr = error.toLowerCase();
+      if (errStr.contains('socketexception') ||
+          errStr.contains('failed host lookup') ||
+          errStr.contains('connectionerror') ||
+          errStr.contains('connecttimeout') ||
+          errStr.contains('404') ||
+          errStr.contains('httpstatuserror') ||
+          errStr.contains('handshake') ||
+          errStr.contains('unreachable')) {
+        CommonMethods.showToast(message: AppLocalKay.url_invalid.tr(), type: ToastType.error);
+      } else {
+        CommonMethods.showToast(message: error, type: ToastType.error);
+      }
     }
   }
 }
