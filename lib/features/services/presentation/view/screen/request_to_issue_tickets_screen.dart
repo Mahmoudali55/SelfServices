@@ -200,7 +200,8 @@ class _RequestToIssueTicketsScreenState extends State<RequestToIssueTicketsScree
               final goBack = (selectedPlace == travelPlaces[0]) ? 1 : 2;
 
               if (widget.allTicketModel != null) {
-                // ✅ تعديل
+                
+                // ignore: use_build_context_synchronously
                 context.read<ServicesCubit>().updateTicket(
                   UpdateTicketsRequestModel(
                     empCode: widget.empCode ?? 0,
@@ -215,7 +216,8 @@ class _RequestToIssueTicketsScreenState extends State<RequestToIssueTicketsScree
                   ),
                 );
               } else {
-                // ✅ إضافة جديدة
+                
+                // ignore: use_build_context_synchronously
                 context.read<ServicesCubit>().addnewTicket(
                   request: TicketRequest(
                     empCode: widget.empCode ?? 0,

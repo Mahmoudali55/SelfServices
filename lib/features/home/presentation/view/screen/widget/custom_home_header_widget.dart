@@ -203,7 +203,7 @@ class _CustomHomeHeaderWidgetState extends State<CustomHomeHeaderWidget> {
           child: IconButton(
             onPressed: () async {
               final homeCubit = context.read<HomeCubit>();
-              final pagePrivID = homeCubit.state.vacationStatus.data?.pagePrivID ?? 0;
+              final pagePrivID = homeCubit.state.vacationStatus.data?.pagePrivID ?? 1;
 
               await homeCubit.loadVacationAdditionalPrivilages(
                 pageID: 14,

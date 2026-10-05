@@ -1,8 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:my_template/core/theme/app_colors.dart';
-import 'package:my_template/core/theme/app_text_style.dart';
 import 'package:my_template/features/services/data/model/request_leave/vacation_type_model.dart';
 import 'package:my_template/features/services/presentation/cubit/services_cubit.dart';
 import 'package:my_template/features/services/presentation/cubit/services_state.dart';
@@ -39,10 +39,13 @@ class LeaveSelectorDropdown extends StatelessWidget {
           cubit.selectLeave(selectedLeave);
         } else {
           // لو في قيمة مسبقة في الـ controller
-          final match = leaves.where((leave) => leave.codeGpf.toString() == controller.text);
+          final match = leaves.where(
+            (leave) => leave.codeGpf.toString() == controller.text,
+          );
           if (match.isNotEmpty) {
             selectedLeave = match.first;
-          } else if (cubit.selectedLeave != null && leaves.contains(cubit.selectedLeave)) {
+          } else if (cubit.selectedLeave != null &&
+              leaves.contains(cubit.selectedLeave)) {
             selectedLeave = cubit.selectedLeave;
           } else if (leaves.isNotEmpty) {
             selectedLeave = leaves.first;
@@ -54,26 +57,44 @@ class LeaveSelectorDropdown extends StatelessWidget {
         return DropdownButtonFormField<VacationTypeModel>(
           initialValue: selectedLeave,
           isDense: true,
-          decoration: InputDecoration(
-            contentPadding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+          isExpanded: true,
+          style: TextStyle(
+            color: AppColor.blackColor(context),
+            fontSize: 14.sp,
+            fontWeight: FontWeight.w600,
           ),
-          items: leaves
-              .map(
-                (leave) => DropdownMenuItem<VacationTypeModel>(
-                  value: leave,
-                  child: Text(
-                    context.locale.languageCode == 'en'
-                        ? leave.nameGpf ?? ''
-                        : leave.nameGpfE ?? '',
-                    style: AppTextStyle.text14MPrimary(
-                      context,
-                      color: AppColor.blackColor(context),
-                    ),
-                  ),
+          decoration: InputDecoration(
+            contentPadding: const EdgeInsets.symmetric(
+              vertical: 8,
+              horizontal: 12,
+            ),
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8),
+              borderSide: BorderSide(color: AppColor.primaryColor(context)),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8),
+              borderSide: BorderSide(color: AppColor.primaryColor(context)),
+            ),
+          ),
+
+          items: leaves.map((leave) {
+            final text = leave.nameGpf ?? leave.codeGpf.toString();
+
+            return DropdownMenuItem<VacationTypeModel>(
+              value: leave,
+              child: Text(
+                text,
+                style: TextStyle(
+                  color: AppColor.blackColor(context),
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.w600,
                 ),
-              )
-              .toList(),
+              ),
+            );
+          }).toList(),
+
           onChanged: (leave) {
             if (leave != null) {
               cubit.selectLeave(leave);
