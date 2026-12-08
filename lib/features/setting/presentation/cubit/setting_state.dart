@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:equatable/equatable.dart';
 import 'package:my_template/core/network/status.state.dart';
 import 'package:my_template/features/setting/data/model/change_password_response.dart';
@@ -13,6 +15,7 @@ class SettingState extends Equatable {
   final StatusState<List<TimeSheetModel>> timeSheetListStatus;
   final StatusState<EmployeeSalaryModel> employeeSalaryStatus;
   final StatusState<MobileResponse> mobileSerialnoStatus;
+  final StatusState<Uint8List> salaryPdfStatus;
 
   const SettingState({
     this.changePasswordStatus = const StatusState.initial(),
@@ -21,6 +24,7 @@ class SettingState extends Equatable {
     this.timeSheetListStatus = const StatusState.initial(),
     this.employeeSalaryStatus = const StatusState.initial(),
     this.mobileSerialnoStatus = const StatusState.initial(),
+    this.salaryPdfStatus = const StatusState.initial(),
   });
 
   SettingState copyWith({
@@ -30,6 +34,7 @@ class SettingState extends Equatable {
     StatusState<List<TimeSheetModel>>? timeSheetListStatus,
     StatusState<EmployeeSalaryModel>? employeeSalaryStatus,
     StatusState<MobileResponse>? mobileSerialnoStatus,
+    StatusState<Uint8List>? salaryPdfStatus,
   }) {
     return SettingState(
       changePasswordStatus: changePasswordStatus ?? this.changePasswordStatus,
@@ -38,6 +43,7 @@ class SettingState extends Equatable {
       timeSheetListStatus: timeSheetListStatus ?? this.timeSheetListStatus,
       employeeSalaryStatus: employeeSalaryStatus ?? this.employeeSalaryStatus,
       mobileSerialnoStatus: mobileSerialnoStatus ?? this.mobileSerialnoStatus,
+      salaryPdfStatus: salaryPdfStatus ?? this.salaryPdfStatus,
     );
   }
 
@@ -49,5 +55,6 @@ class SettingState extends Equatable {
     timeSheetListStatus,
     employeeSalaryStatus,
     mobileSerialnoStatus,
+    salaryPdfStatus,
   ];
 }

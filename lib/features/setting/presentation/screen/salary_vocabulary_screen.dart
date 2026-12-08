@@ -45,15 +45,20 @@ class _SalaryVocabularyScreenState extends State<SalaryVocabularyScreen> {
       currentMonth.year,
       empCode,
       currentMonth.month,
-      context.locale.languageCode == 'ar' || context.locale.languageCode == 'ur' ? 'ar' : 'EN-GB',
+      context.locale.languageCode == 'ar' || context.locale.languageCode == 'ur'
+          ? 'ar'
+          : 'EN-GB',
     );
   }
 
-  List<DateTime> getVisibleMonths() => List.generate(12, (i) => DateTime(currentMonth.year, i + 1));
+  List<DateTime> getVisibleMonths() =>
+      List.generate(12, (i) => DateTime(currentMonth.year, i + 1));
 
   void _scrollToCurrentMonth() {
     final visibleMonths = getVisibleMonths();
-    final index = visibleMonths.indexWhere((m) => m.month == currentMonth.month);
+    final index = visibleMonths.indexWhere(
+      (m) => m.month == currentMonth.month,
+    );
     if (index >= 0) {
       _monthScrollController.animateTo(
         index * 78.w,
@@ -76,7 +81,10 @@ class _SalaryVocabularyScreenState extends State<SalaryVocabularyScreen> {
         leading: BackButton(color: AppColor.whiteColor(context)),
         title: Text(
           AppLocalKay.salaryvocabulary.tr(),
-          style: AppTextStyle.text18MSecond(context, color: AppColor.whiteColor(context)),
+          style: AppTextStyle.text18MSecond(
+            context,
+            color: AppColor.whiteColor(context),
+          ),
         ),
         actions: [
           BlocBuilder<SettingCubit, SettingState>(
@@ -86,10 +94,15 @@ class _SalaryVocabularyScreenState extends State<SalaryVocabularyScreen> {
                 final EmployeeSalaryModel? salaryData = status.data;
                 if (salaryData != null && salaryData.data.isNotEmpty) {
                   return IconButton(
-                    icon: Icon(Icons.print, color: AppColor.whiteColor(context)),
-                    onPressed: () {
-                      SalaryPdfGenerator.generateAndPrint(context, salaryData);
-                    },
+                    icon: Icon(
+                      Icons.print,
+                      color: AppColor.whiteColor(context),
+                    ),
+                    onPressed: state.salaryPdfStatus.isLoading
+                        ? null
+                        : () => context.read<SettingCubit>().downloadSalaryPdf(
+                            empCode,
+                          ),
                   );
                 }
               }
@@ -98,73 +111,100 @@ class _SalaryVocabularyScreenState extends State<SalaryVocabularyScreen> {
           ),
         ],
       ),
-      body: Stack(
-        children: [
-          Container(color: AppColor.primaryColor(context)),
-          Positioned(
-            top: 80.h,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            child: Container(
-              padding: EdgeInsets.only(left: 20.w, right: 20.w, top: 90.h, bottom: 40.h),
-              decoration: BoxDecoration(
-                color: AppColor.whiteColor(context),
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(24.r),
-                  topRight: Radius.circular(24.r),
+      body: BlocListener<SettingCubit, SettingState>(
+        listenWhen: (previous, current) =>
+            previous.salaryPdfStatus != current.salaryPdfStatus,
+        listener: (context, state) {
+          final pdfStatus = state.salaryPdfStatus;
+          if (pdfStatus.isSuccess && pdfStatus.data != null) {
+            SalaryPdfGenerator.previewPdf(context, pdfStatus.data!);
+          } else if (pdfStatus.isFailure) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(
+                  pdfStatus.error ?? AppLocalKay.errorOccurred.tr(),
                 ),
               ),
-              child: RefreshIndicator(
-                onRefresh: () {
-                  _fetchSalary();
-                  return Future.delayed(const Duration(milliseconds: 500));
-                },
-                child: BlocBuilder<SettingCubit, SettingState>(
-                  builder: (context, state) {
-                    final status = state.employeeSalaryStatus;
-
-                    if (status.isLoading) {
-                      return const Center(child: CustomShimmerList());
-                    }
-                    if (status.isFailure) {
-                      return Center(child: Text(status.error ?? AppLocalKay.errorOccurred.tr()));
-                    }
-
-                    if (status.isSuccess) {
-                      final EmployeeSalaryModel? salaryData = status.data;
-                      if (salaryData == null || salaryData.data.isEmpty) {
-                        return const EmptySalaryWidget();
-                      }
-                      return SalaryListWidget(salaryData: salaryData);
-                    }
-
-                    return const SizedBox();
+            );
+          }
+        },
+        child: Stack(
+          children: [
+            Container(color: AppColor.primaryColor(context)),
+            Positioned(
+              top: 80.h,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: Container(
+                padding: EdgeInsets.only(
+                  left: 20.w,
+                  right: 20.w,
+                  top: 90.h,
+                  bottom: 40.h,
+                ),
+                decoration: BoxDecoration(
+                  color: AppColor.whiteColor(context),
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(24.r),
+                    topRight: Radius.circular(24.r),
+                  ),
+                ),
+                child: RefreshIndicator(
+                  onRefresh: () {
+                    _fetchSalary();
+                    return Future.delayed(const Duration(milliseconds: 500));
                   },
+                  child: BlocBuilder<SettingCubit, SettingState>(
+                    builder: (context, state) {
+                      final status = state.employeeSalaryStatus;
+
+                      if (status.isLoading) {
+                        return const Center(child: CustomShimmerList());
+                      }
+                      if (status.isFailure) {
+                        return Center(
+                          child: Text(
+                            status.error ?? AppLocalKay.errorOccurred.tr(),
+                          ),
+                        );
+                      }
+
+                      if (status.isSuccess) {
+                        final EmployeeSalaryModel? salaryData = status.data;
+                        if (salaryData == null || salaryData.data.isEmpty) {
+                          return const EmptySalaryWidget();
+                        }
+                        return SalaryListWidget(salaryData: salaryData);
+                      }
+
+                      return const SizedBox();
+                    },
+                  ),
                 ),
               ),
             ),
-          ),
-          Positioned(
-            top: 20.h,
-            left: 20.w,
-            right: 20.w,
-            child: MonthSelectorWidget(
-              currentDate: currentDate,
-              currentMonth: currentMonth,
-              monthScrollController: _monthScrollController,
-              visibleMonths: visibleMonths,
-              onMonthChanged: (newDate) {
-                setState(() {
-                  currentDate = newDate;
-                  currentMonth = newDate;
-                });
-                _fetchSalary();
-                _scrollToCurrentMonth();
-              },
+            Positioned(
+              top: 20.h,
+              left: 20.w,
+              right: 20.w,
+              child: MonthSelectorWidget(
+                currentDate: currentDate,
+                currentMonth: currentMonth,
+                monthScrollController: _monthScrollController,
+                visibleMonths: visibleMonths,
+                onMonthChanged: (newDate) {
+                  setState(() {
+                    currentDate = newDate;
+                    currentMonth = newDate;
+                  });
+                  _fetchSalary();
+                  _scrollToCurrentMonth();
+                },
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

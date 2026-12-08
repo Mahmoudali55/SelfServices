@@ -190,4 +190,8 @@ class EndPoints {
   static String employeefacephoto = '/DeltagroupService/Users/Employeefacephoto';
   static String employeeFaceImage(int empCode) =>
       '/DeltagroupService/Users/Employeefaceimage?empcode=$empCode';
+
+  /// مفردات الراتب - PDF
+  static String downloadSalaryPdf(int empCode) =>
+      '/DeltagroupService/Users/download_pdf?EmpCode=$empCode';
 }
