@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-
 import 'package:camera/camera.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -538,10 +537,10 @@ class _FaceRecognitionAttendanceScreenState extends State<FaceRecognitionAttenda
                                     }
                                   }
                                 },
-                          icon: const Icon(Icons.camera_alt, color: Colors.white),
+                          icon:  Icon(Icons.camera_alt, color:AppColor.whiteColor(context)),
                           label: Text(
                             AppLocalKay.capture_face.tr(),
-                            style: const TextStyle(color: Colors.white),
+                            style:  TextStyle(color: AppColor.whiteColor(context)),
                           ),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: AppColor.primaryColor(context),
@@ -678,11 +677,11 @@ class _FaceRecognitionAttendanceScreenState extends State<FaceRecognitionAttenda
                           child: BlocBuilder<ServicesCubit, ServicesState>(
                             builder: (context, state) {
                               if (state.employeeFacePhotoStatus!.isLoading) {
-                                return const CircularProgressIndicator(color: Colors.white);
+                                return  CircularProgressIndicator(color: AppColor.whiteColor(context));
                               }
                               return Text(
                                 AppLocalKay.register_attendance.tr(),
-                                style: const TextStyle(color: Colors.white),
+                                style:  TextStyle(color: AppColor.whiteColor(context)),
                               );
                             },
                           ),
@@ -918,7 +917,7 @@ class _FaceRecognitionAttendanceScreenState extends State<FaceRecognitionAttenda
         child: Text(
           label,
           style: AppTextStyle.text14RGrey(context).copyWith(
-            color: isSelected ? Colors.white : Colors.grey.shade600,
+            color: isSelected ? AppColor.whiteColor(context) : Colors.grey.shade600,
             fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
           ),
         ),

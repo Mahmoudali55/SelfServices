@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:my_template/core/theme/app_colors.dart';
 
 class FaceScannerFrame extends StatefulWidget {
   final Widget child;
@@ -75,14 +76,14 @@ class _FaceScannerFrameState extends State<FaceScannerFrame> with SingleTickerPr
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         colors: [
-                          Colors.blue.withOpacity(0),
+                          Colors.blue.withValues(alpha: 0),
                           Colors.blue,
-                          Colors.blue.withOpacity(0),
+                          Colors.blue.withValues(alpha: 0),
                         ],
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.blue.withOpacity(0.5),
+                          color: Colors.blue.withValues(alpha: 0.5),
                           blurRadius: 10,
                           spreadRadius: 2,
                         ),
@@ -127,11 +128,11 @@ class _FaceScannerFrameState extends State<FaceScannerFrame> with SingleTickerPr
     return Container(
       width: 250.h,
       height: 250.h,
-      decoration: BoxDecoration(color: color.withOpacity(0.3), shape: BoxShape.circle),
+      decoration: BoxDecoration(color: color.withValues(alpha: 0.3), shape: BoxShape.circle),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(icon, color: Colors.white, size: 80.sp),
+          Icon(icon, color: AppColor.whiteColor(context), size: 80.sp),
           SizedBox(height: 8.h),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -139,7 +140,7 @@ class _FaceScannerFrameState extends State<FaceScannerFrame> with SingleTickerPr
               text,
               textAlign: TextAlign.center,
               style: TextStyle(
-                color: Colors.white,
+                color: AppColor.whiteColor(context),
                 fontWeight: FontWeight.bold,
                 fontSize: 14.sp,
                 shadows: const [Shadow(color: Colors.black, blurRadius: 4)],
