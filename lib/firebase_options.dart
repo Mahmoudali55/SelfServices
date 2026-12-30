@@ -3,7 +3,6 @@
 import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
 import 'package:flutter/foundation.dart'
     show defaultTargetPlatform, kIsWeb, TargetPlatform;
-
 /// Default [FirebaseOptions] for use with your Firebase apps.
 ///
 /// Example:
@@ -39,7 +38,6 @@ class DefaultFirebaseOptions {
         );
     }
   }
-
   static const FirebaseOptions web = FirebaseOptions(
     apiKey: 'AIzaSyBer4yRl-iMy6rBNqxdU4PPkvnSXf6OTrA',
     appId: '1:607440639793:web:2f0d470bd5eab22f884210',
@@ -48,7 +46,6 @@ class DefaultFirebaseOptions {
     authDomain: 'chatappproject-f51f9.firebaseapp.com',
     storageBucket: 'chatappproject-f51f9.firebasestorage.app',
   );
-
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyAmXTOFQl3Zx7Y64O_xl4aA7vSkjMz652s',
     appId: '1:607440639793:android:806f562f2069f116884210',
@@ -74,7 +71,6 @@ class DefaultFirebaseOptions {
     androidClientId: '607440639793-afgfm476384uhdapn5grboltso97gkah.apps.googleusercontent.com',
     iosBundleId: 'com.asg.selfservices',
   );
-
   static const FirebaseOptions windows = FirebaseOptions(
     apiKey: 'AIzaSyBs8Lhljb_LwmfwY5Xy6hOl-SpcLSSKd8o',
     appId: '1:607440639793:web:2034e89500c5b616884210',

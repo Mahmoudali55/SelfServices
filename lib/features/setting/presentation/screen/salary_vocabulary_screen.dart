@@ -15,20 +15,16 @@ import 'package:my_template/features/setting/presentation/screen/utils/salary_pd
 import 'package:my_template/features/setting/presentation/screen/widget/salary_vocabulary/empty_salary_widget.dart';
 import 'package:my_template/features/setting/presentation/screen/widget/salary_vocabulary/month_selector_widget.dart';
 import 'package:my_template/features/setting/presentation/screen/widget/salary_vocabulary/salary_list_widget.dart';
-
 class SalaryVocabularyScreen extends StatefulWidget {
   const SalaryVocabularyScreen({super.key});
-
   @override
   State<SalaryVocabularyScreen> createState() => _SalaryVocabularyScreenState();
 }
-
 class _SalaryVocabularyScreenState extends State<SalaryVocabularyScreen> {
   late DateTime currentMonth;
   int empCode = int.parse(HiveMethods.getEmpCode() ?? '0');
   late ScrollController _monthScrollController;
   DateTime currentDate = DateTime.now();
-
   @override
   void initState() {
     super.initState();
@@ -39,7 +35,6 @@ class _SalaryVocabularyScreenState extends State<SalaryVocabularyScreen> {
       _scrollToCurrentMonth();
     });
   }
-
   void _fetchSalary() {
     context.read<SettingCubit>().employeeSalary(
       currentMonth.year,
@@ -50,7 +45,6 @@ class _SalaryVocabularyScreenState extends State<SalaryVocabularyScreen> {
           : 'EN-GB',
     );
   }
-
   List<DateTime> getVisibleMonths() =>
       List.generate(12, (i) => DateTime(currentMonth.year, i + 1));
 

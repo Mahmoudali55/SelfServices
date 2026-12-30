@@ -9,18 +9,14 @@ import 'package:my_template/core/theme/app_text_style.dart';
 import 'package:my_template/core/utils/app_local_kay.dart';
 import 'package:my_template/core/utils/common_methods.dart';
 import 'package:my_template/core/utils/url_launcher_methods%20.dart';
-
 class RateAppScreen extends StatefulWidget {
   const RateAppScreen({super.key});
-
   @override
   State<RateAppScreen> createState() => _RateAppScreenState();
 }
-
 class _RateAppScreenState extends State<RateAppScreen> {
   double rating = 0.0;
   final TextEditingController feedbackController = TextEditingController();
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -97,7 +93,6 @@ class _RateAppScreenState extends State<RateAppScreen> {
                 text: AppLocalKay.send_rating.tr(),
                 onPressed: () async {
                   final feedback = feedbackController.text.trim();
-
                   if (rating == 0.0) {
                     CommonMethods.showToast(
                       message: AppLocalKay.rate_not_selected.tr(),
@@ -105,13 +100,10 @@ class _RateAppScreenState extends State<RateAppScreen> {
                     );
                     return; // وقف التنفيذ
                   }
-
                   final message = AppLocalKay.rate_feedback_content.tr(
                     args: ['$rating', feedback.isEmpty ? AppLocalKay.no_feedback.tr() : feedback],
                   );
-
                   const phoneNumber = '+966503432569';
-
                   try {
                     await UrlLauncherMethods.launchWhatsApp(phoneNumber, message: message);
                   } catch (e) {
@@ -119,7 +111,6 @@ class _RateAppScreenState extends State<RateAppScreen> {
                   }
                 },
               ),
-
               const SizedBox(height: 30),
             ],
           ),

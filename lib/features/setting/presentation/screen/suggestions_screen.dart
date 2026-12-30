@@ -10,19 +10,15 @@ import 'package:my_template/core/theme/app_text_style.dart';
 import 'package:my_template/core/utils/app_local_kay.dart';
 import 'package:my_template/core/utils/common_methods.dart';
 import 'package:my_template/core/utils/url_launcher_methods%20.dart';
-
 class SuggestionsScreen extends StatefulWidget {
   const SuggestionsScreen({super.key});
-
   @override
   State<SuggestionsScreen> createState() => _SuggestionsScreenState();
 }
-
 class _SuggestionsScreenState extends State<SuggestionsScreen> {
   final TextEditingController titleController = TextEditingController();
   final TextEditingController suggestionController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(

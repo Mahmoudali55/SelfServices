@@ -4,10 +4,8 @@ import 'package:my_template/core/custom_widgets/custom_app_bar/custom_app_bar.da
 import 'package:my_template/core/theme/app_colors.dart';
 import 'package:my_template/core/theme/app_text_style.dart';
 import 'package:my_template/core/utils/app_local_kay.dart';
-
 class SecuritySettingsScreen extends StatelessWidget {
   const SecuritySettingsScreen({super.key});
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -26,7 +24,6 @@ class SecuritySettingsScreen extends StatelessWidget {
             AppLocalKay.securityIntro.tr(),
             style: AppTextStyle.text16MSecond(context).copyWith(height: 1.5),
           ),
-
           Card(
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
             elevation: 2,
@@ -50,7 +47,6 @@ class SecuritySettingsScreen extends StatelessWidget {
               onTap: () {},
             ),
           ),
-
           Card(
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
             elevation: 2,
